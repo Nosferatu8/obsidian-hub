@@ -227,7 +227,7 @@ a {
 }
 
 .page-content {
-  --sidebar-width: clamp(300px, 23vw, 380px);
+  --sidebar-width: clamp(255px, 19.5vw, 325px);
   margin: 28px auto 48px;
   padding: 0 24px;
   display: grid;
@@ -298,10 +298,14 @@ body[data-page="home"] .page-content {
   background-color: var(--box-bg);
 }
 
+.sidebar .mc-box-body {
+  padding: 16px 20px 20px;
+}
+
 .nav-list {
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 14px;
 }
 
 .mc-btn {
@@ -311,12 +315,12 @@ body[data-page="home"] .page-content {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 60px;
-  padding: 0 18px 3px;
+  height: 48px;
+  padding: 0 14px 2px;
 
   background-image: url("assets/buttons.png");
   background-repeat: no-repeat;
-  background-size: max(600px, 100%) 120px;
+  background-size: max(480px, 100%) 96px;
   background-position: center var(--button-row);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
@@ -335,10 +339,10 @@ body[data-page="home"] .page-content {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 9px;
+  width: 7px;
   background-image: url("assets/buttons.png");
   background-repeat: no-repeat;
-  background-size: 600px 120px;
+  background-size: 480px 96px;
   pointer-events: none;
 }
 
@@ -355,7 +359,7 @@ body[data-page="home"] .page-content {
 .mc-btn:hover,
 .mc-btn:focus-visible,
 .mc-btn.active {
-  --button-row: -60px;
+  --button-row: -48px;
   color: #FFFF55;
   text-shadow: 2px 2px 0 #3F3F15;
 }
