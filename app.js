@@ -123,7 +123,7 @@
         if (entry.title) {
           html += '<h3 class="news-title">' + parseMcText(entry.title, "e") + "</h3>";
         }
-        const content = entry.content == null ? entry.text : entry.content;
+        const content = entry.content ?? entry.description ?? entry.text;
         if (content) {
           html += '<p class="news-text">' + parseMcText(content, "f") + "</p>";
         }
@@ -192,17 +192,20 @@
     }
 
     body.innerHTML = '<p class="news-status">' + parseMcText("§7Betöltés...", "7") + "</p>";
-    fetch(remoteUrl, { cache: "no-store" })
+    const requestUrl = new URL(remoteUrl, document.baseURI);
+    requestUrl.searchParams.set("_", Date.now());
+    fetch(requestUrl.href, { cache: "no-store" })
       .then(function (res) {
         if (!res.ok) throw new Error("HTTP " + res.status);
         return res.json();
       })
       .then(function (data) {
-        const list = Array.isArray(data) ? data : (Array.isArray(data.news) ? data.news : []);
+        const list = Array.isArray(data) ? data : data.news;
+        if (!Array.isArray(list)) throw new Error("Invalid news feed");
         renderNewsList(body, list);
       })
       .catch(function () {
-        renderNewsList(body, fallback);
+        body.innerHTML = '<p class="news-status mc-7">A hírek jelenleg nem érhetők el.</p>';
       });
   }
 
