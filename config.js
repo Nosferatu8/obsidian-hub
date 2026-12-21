@@ -75,12 +75,31 @@ window.OBSIDIAN_CONFIG = {
     ]
   },
 
-  // DOWNLOADS doboz (downloads.html)
+  // DOWNLOADS dobozok (downloads.html)
   downloads: {
-    heading: "§eDownloads",
-    items: [
-      { name: "GAPI+ v.1.6",              url: "#", note: "" },
-      { name: "OldSchool Runecraft 1.0.5", url: "#", note: "" }
-    ]
+    projects: {
+      heading: "§eProjects",
+      announcement: "GAPI is officially out!",
+      items: [
+        { name: "GAPI 1.0", url: "https://github.com/Nosferatu8/GAPI-MC173" }
+      ]
+    },
+    mods: {
+      heading: "§eMods",
+      items: [
+        { name: "Classic Capes", url: "https://www.curseforge.com/minecraft/mc-mods/classic-capes" },
+        { name: "Expanded Experience", url: "https://www.curseforge.com/minecraft/mc-mods/expanded-experience" },
+        { name: "Runecraft: Heritage of the Dragonkin", url: "https://www.curseforge.com/minecraft/mc-mods/runecraft-heritage-of-the-dragonkin" },
+        { name: "Horrors of October", url: "https://www.curseforge.com/minecraft/mc-mods/horrors-of-october" },
+        { name: "Legendary Tales RPG", url: "https://www.curseforge.com/minecraft/mc-mods/legendarytales" },
+        { name: "Runecraft: The Barrows Brothers", url: "https://www.curseforge.com/minecraft/mc-mods/runecraft-the-barrows-brothers" },
+        { name: "Runecraft: Metals of Gielinor", url: "https://www.curseforge.com/minecraft/mc-mods/runecraft-metals-of-gielinor" },
+        { name: "Nether Armory", url: "https://www.curseforge.com/minecraft/mc-mods/nether-armory" },
+        { name: "RuneCraft", url: "https://www.curseforge.com/minecraft/mc-mods/runecraft-mod" },
+        { name: "Concrete Mixer", url: "https://www.curseforge.com/minecraft/mc-mods/concrete-mixer" },
+        { name: "RuneCraft Reworked", url: "https://www.curseforge.com/minecraft/mc-mods/runecraft-renewed" },
+        { name: "Hunter Toolkit Mod", url: "https://www.curseforge.com/minecraft/mc-mods/hunter-toolkit-mod" }
+      ]
+    }
   }
 };

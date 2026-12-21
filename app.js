@@ -213,37 +213,43 @@
       });
   }
 
-  function initDownloads() {
-    const heading = document.getElementById("downloads-heading");
-    if (heading && cfg.downloads && cfg.downloads.heading) {
-      heading.innerHTML = parseMcText(cfg.downloads.heading, "e");
+  function renderDownloadGroup(group, id) {
+    const heading = document.getElementById(id + "-heading");
+    const body = document.getElementById(id + "-body");
+    if (!group || !body) return;
+
+    if (heading) heading.innerHTML = parseMcText(group.heading, "e");
+    const items = Array.isArray(group.items) ? group.items : [];
+    let html = "";
+    if (group.announcement) {
+      html += '<p class="dl-announcement">' + escapeHtml(group.announcement) + '</p>';
     }
-
-    const body = document.getElementById("downloads-body");
-    if (!body || !cfg.downloads) return;
-
-    const items = Array.isArray(cfg.downloads.items) ? cfg.downloads.items : [];
     if (items.length === 0) {
-      body.innerHTML = '<p class="news-status">' + parseMcText("§7Nincs még feltöltött letöltés.", "7") + "</p>";
+      body.innerHTML = html + '<p class="news-status mc-7">Nincs még feltöltött letöltés.</p>';
       return;
     }
 
-    let html = '<ul class="dl-list">';
+    html += '<ul class="dl-list">';
     items.forEach(function (item) {
       const href = item.url || "#";
       const isExternal = /^https?:\/\//i.test(href);
       const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
       html += '<li class="dl-item">';
       html += '<a class="dl-link" href="' + escapeHtml(href) + '"' + attrs + '>';
-      html += '<span>&gt;</span><span>' + parseMcText(item.name, "9") + '</span>';
+      html += '<span class="dl-icon" aria-hidden="true"></span><span>' + escapeHtml(item.name) + '</span>';
       html += '</a>';
       if (item.note) {
         html += '<span class="dl-note">' + parseMcText(item.note, "7") + '</span>';
       }
       html += '</li>';
     });
-    html += '</ul>';
-    body.innerHTML = html;
+    body.innerHTML = html + '</ul>';
+  }
+
+  function initDownloads() {
+    if (!cfg.downloads) return;
+    renderDownloadGroup(cfg.downloads.projects, "projects");
+    renderDownloadGroup(cfg.downloads.mods, "mods");
   }
 
   renderChrome();

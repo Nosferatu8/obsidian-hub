@@ -227,21 +227,36 @@ a {
 }
 
 .page-content {
-  max-width: 1120px;
+  --sidebar-width: clamp(300px, 23vw, 380px);
   margin: 28px auto 48px;
-  padding: 0 20px;
-  display: flex;
-  align-items: flex-start;
+  padding: 0 24px;
+  display: grid;
+  align-items: start;
   gap: 24px;
+  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+}
+
+body[data-page="home"] .page-content {
+  grid-template-columns: minmax(var(--sidebar-width), 1fr) minmax(0, 780px) minmax(var(--sidebar-width), 1fr);
+}
+
+.sidebar, .main-col {
+  min-width: 0;
 }
 
 .sidebar {
-  width: 272px;
-  flex-shrink: 0;
+  width: var(--sidebar-width);
+  max-width: 100%;
 }
 
-.main-col {
-  flex: 1;
+.downloads-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.downloads-grid > .mc-box {
   min-width: 0;
 }
 
@@ -286,7 +301,7 @@ a {
 .nav-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 18px;
 }
 
 .mc-btn {
@@ -296,17 +311,17 @@ a {
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 40px;
-  padding: 0 12px 2px;
+  height: 60px;
+  padding: 0 18px 3px;
 
   background-image: url("assets/buttons.png");
   background-repeat: no-repeat;
-  background-size: max(400px, 100%) 80px;
+  background-size: max(600px, 100%) 120px;
   background-position: center var(--button-row);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 
-  font-size: 19px;
+  font-size: 26px;
   line-height: 1;
   color: #FFFFFF;
   text-shadow: 2px 2px 0 #3F3F3F;
@@ -320,10 +335,10 @@ a {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 6px;
+  width: 9px;
   background-image: url("assets/buttons.png");
   background-repeat: no-repeat;
-  background-size: 400px 80px;
+  background-size: 600px 120px;
   pointer-events: none;
 }
 
@@ -340,7 +355,7 @@ a {
 .mc-btn:hover,
 .mc-btn:focus-visible,
 .mc-btn.active {
-  --button-row: -40px;
+  --button-row: -60px;
   color: #FFFF55;
   text-shadow: 2px 2px 0 #3F3F15;
 }
@@ -421,6 +436,41 @@ a {
   margin: 0;
 }
 
+.downloads-projects {
+  --download-color: #55FF55;
+  --download-shadow: #153F15;
+  --download-hover: #00AA00;
+  --download-hover-shadow: #002A00;
+}
+
+.downloads-mods {
+  --download-color: #FFFF55;
+  --download-shadow: #3F3F15;
+  --download-hover: #FFAA00;
+  --download-hover-shadow: #3F2A00;
+}
+
+.dl-announcement {
+  margin: 0 0 16px;
+  color: #FF5555;
+  font-size: 24px;
+  text-shadow: 2px 2px 0 #222222;
+  animation: download-rainbow 5s linear infinite;
+}
+
+@keyframes download-rainbow {
+  0%, 100% { color: #FF5555; }
+  16% { color: #FFAA00; }
+  33% { color: #FFFF55; }
+  50% { color: #55FF55; }
+  66% { color: #55FFFF; }
+  83% { color: #FF55FF; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-announcement { animation: none; }
+}
+
 .dl-list {
   list-style: none;
   margin: 0;
@@ -433,30 +483,54 @@ a {
 .dl-item {
   font-size: 24px;
   line-height: 1.3;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px;
+  min-width: 0;
 }
 
 .dl-link {
   display: inline-flex;
-  align-items: baseline;
-  gap: 8px;
-  color: #5555FF;
-  text-shadow: 2px 2px 0 #15153F;
-  transition: color 0.1s linear;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  color: var(--download-color);
+  text-shadow: 2px 2px 0 var(--download-shadow);
+}
+
+.dl-link > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.dl-icon {
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  background: url("assets/download_button.png") no-repeat 0 0 / 40px 80px;
+  image-rendering: pixelated;
 }
 
 .dl-link:hover,
 .dl-link:focus-visible {
-  color: #8A8AFF;
+  color: var(--download-hover);
+  text-shadow: 2px 2px 0 var(--download-hover-shadow);
   text-decoration: underline;
-  outline: none;
+}
+
+.dl-link:hover .dl-icon,
+.dl-link:focus-visible .dl-icon {
+  background-position: 0 -40px;
 }
 
 .dl-note {
   font-size: 15px;
+}
+
+@media (max-width: 1050px) {
+  body[data-page="home"] .page-content {
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  }
+  .downloads-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 780px) {
@@ -464,8 +538,9 @@ a {
     --header-height: 170px;
   }
 
-  .page-content {
-    flex-direction: column;
+  .page-content,
+  body[data-page="home"] .page-content {
+    grid-template-columns: 1fr;
     align-items: stretch;
     margin-top: 20px;
     padding: 0 12px;
