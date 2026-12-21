@@ -292,18 +292,15 @@ a {
 }
 
 .mc-btn {
+  --btn-scale: 2; /* 2 = 400x80 (40px magas) | 3 = 60px | 4 = pontosan a 64-es blokkok pixelmerete (80px) */
+  position: relative;
+  z-index: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 44px;
+  height: calc(20px * var(--btn-scale));
   padding: 0 12px;
-  background-image: url("assets/buttons.png");
-  background-repeat: no-repeat;
-  background-position: 0 0;
-  background-size: 100% 200%;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
 
   font-size: 19px;
   line-height: 1;
@@ -312,14 +309,52 @@ a {
   cursor: pointer;
 }
 
+.mc-btn::before,
+.mc-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background-image: url("assets/buttons.png");
+  background-repeat: no-repeat;
+  background-size: calc(200px * var(--btn-scale)) calc(40px * var(--btn-scale));
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  z-index: -1;
+}
+
+.mc-btn::before {
+  left: 0;
+  width: calc(50% + 1px);
+  background-position: left 0;
+}
+
+.mc-btn::after {
+  right: 0;
+  width: 50%;
+  background-position: right 0;
+}
+
 .mc-btn:hover,
 .mc-btn:focus-visible,
 .mc-btn.active {
-  background-position: 0 100%;
   color: #FFFF55;
   text-shadow: 2px 2px 0 #3F3F15;
   outline: none;
 }
+
+.mc-btn:hover::before,
+.mc-btn:focus-visible::before,
+.mc-btn.active::before {
+  background-position: left calc(-20px * var(--btn-scale));
+}
+
+.mc-btn:hover::after,
+.mc-btn:focus-visible::after,
+.mc-btn.active::after {
+  background-position: right calc(-20px * var(--btn-scale));
+}
+
 
 /* ============================================================
    NEWS LISTA (index.html)
