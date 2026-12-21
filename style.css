@@ -263,22 +263,19 @@ a {
 }
 
 .mc-btn {
-  --tex-scale: 4;
+  --button-row: 0px;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: 48px;
-  padding: 0 12px calc(1px * var(--tex-scale));
+  height: 40px;
+  padding: 0 12px 2px;
 
-  border: calc(1px * var(--tex-scale)) solid #000000;
   background-image: url("assets/buttons.png");
   background-repeat: no-repeat;
-  background-size: calc(200px * var(--tex-scale)) calc(40px * var(--tex-scale));
-  background-position: calc(-2px * var(--tex-scale)) calc(-2px * var(--tex-scale));
-  box-shadow:
-    inset calc(1px * var(--tex-scale)) calc(1px * var(--tex-scale)) 0 #AAAAAA,
-    inset calc(-1px * var(--tex-scale)) calc(-2px * var(--tex-scale)) 0 #565656;
+  background-size: max(400px, 100%) 80px;
+  background-position: center var(--button-row);
   image-rendering: pixelated;
   image-rendering: crisp-edges;
 
@@ -289,16 +286,41 @@ a {
   cursor: pointer;
 }
 
+/* A sprite két szélét eredeti pixelméretben tartjuk. */
+.mc-btn::before,
+.mc-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background-image: url("assets/buttons.png");
+  background-repeat: no-repeat;
+  background-size: 400px 80px;
+  pointer-events: none;
+}
+
+.mc-btn::before {
+  left: 0;
+  background-position: left var(--button-row);
+}
+
+.mc-btn::after {
+  right: 0;
+  background-position: right var(--button-row);
+}
+
 .mc-btn:hover,
 .mc-btn:focus-visible,
 .mc-btn.active {
-  background-position: calc(-2px * var(--tex-scale)) calc(-22px * var(--tex-scale));
-  box-shadow:
-    inset calc(1px * var(--tex-scale)) calc(1px * var(--tex-scale)) 0 #BEC7FF,
-    inset calc(-1px * var(--tex-scale)) calc(-2px * var(--tex-scale)) 0 #5C669D;
+  --button-row: -40px;
   color: #FFFF55;
   text-shadow: 2px 2px 0 #3F3F15;
-  outline: none;
+}
+
+.mc-btn:focus-visible {
+  outline: 2px solid #FFFF55;
+  outline-offset: 2px;
 }
 
 .news-list {
@@ -329,6 +351,42 @@ a {
   margin: 0;
   line-height: 1.5;
   word-break: break-word;
+}
+
+.news-image {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-top: 12px;
+}
+
+.news-link {
+  display: inline-block;
+  margin-top: 10px;
+  text-decoration: underline;
+}
+
+.news-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.news-pagination button {
+  background: none;
+  border: 0;
+  padding: 4px 6px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.news-pagination button:hover,
+.news-pagination button:focus-visible,
+.news-pagination button[aria-current="page"] {
+  text-decoration: underline;
 }
 
 .news-status {

@@ -85,29 +85,93 @@
     }
   }
 
-  // News bejegyzések kirajzolása
+  // A launcher news.json formátuma és az oldalankénti hírek.
+  function newsUrl(value) {
+    if (typeof value !== "string" || !value.trim()) return "";
+    try {
+      const url = new URL(value, cfg.news.githubJsonUrl || document.baseURI);
+      return url.protocol === "https:" || url.protocol === "http:" ? url.href : "";
+    } catch (error) {
+      return "";
+    }
+  }
+
   function renderNewsList(container, entries) {
-    if (!Array.isArray(entries) || entries.length === 0) {
+    const sorted = Array.isArray(entries) ? entries.filter(function (entry) {
+      return entry && typeof entry === "object";
+    }).sort(function (a, b) {
+      return String(b.date || "").localeCompare(String(a.date || "")) ||
+        (Number(b.id) - Number(a.id) || 0);
+    }) : [];
+
+    if (sorted.length === 0) {
       container.innerHTML = '<p class="news-status">' + parseMcText("§7Nincs még megjeleníthető hír.", "7") + "</p>";
       return;
     }
 
-    let html = '<div class="news-list">';
-    entries.forEach(function (entry) {
-      html += '<article class="news-entry">';
-      if (entry.date) {
-        html += '<div class="news-meta">' + parseMcText(entry.date, "7") + "</div>";
+    const pageSize = 10;
+    const pageCount = Math.ceil(sorted.length / pageSize);
+
+    function showPage(page) {
+      let html = '<div class="news-list">';
+      sorted.slice(page * pageSize, (page + 1) * pageSize).forEach(function (entry) {
+        html += '<article class="news-entry">';
+        if (entry.date || entry.author) {
+          const meta = [entry.date, entry.author].filter(Boolean).join("  |  ");
+          html += '<div class="news-meta">' + parseMcText(meta, "7") + "</div>";
+        }
+        if (entry.title) {
+          html += '<h3 class="news-title">' + parseMcText(entry.title, "e") + "</h3>";
+        }
+        const content = entry.content == null ? entry.text : entry.content;
+        if (content) {
+          html += '<p class="news-text">' + parseMcText(content, "f") + "</p>";
+        }
+        const image = newsUrl(entry.image);
+        if (image) {
+          html += '<img class="news-image" src="' + escapeHtml(image) +
+            '" alt="' + escapeHtml(entry.title || "News") + '" loading="lazy">';
+        }
+        const link = newsUrl(entry.link);
+        if (link) {
+          html += '<a class="news-link mc-e" href="' + escapeHtml(link) +
+            '" target="_blank" rel="noopener noreferrer">Read more</a>';
+        }
+        html += "</article>";
+      });
+      html += "</div>";
+
+      if (pageCount > 1) {
+        const first = Math.max(0, Math.min(page - 2, pageCount - 5));
+        const last = Math.min(pageCount, first + 5);
+        html += '<nav class="news-pagination" aria-label="News pages">';
+        if (page > 0) {
+          html += '<button type="button" class="mc-e" data-news-page="' + (page - 1) +
+            '" aria-label="Previous page">&lt;</button>';
+        }
+        for (let index = first; index < last; index++) {
+          const current = index === page;
+          html += '<button type="button" class="mc-e" data-news-page="' + index +
+            '"' + (current ? ' aria-current="page"' : "") + '>' + index + '</button>';
+        }
+        if (page < pageCount - 1) {
+          html += '<button type="button" class="mc-e" data-news-page="' + (page + 1) +
+            '" aria-label="Next page">&gt;</button>';
+        }
+        html += "</nav>";
       }
-      if (entry.title) {
-        html += '<h3 class="news-title">' + parseMcText(entry.title, "e") + "</h3>";
-      }
-      if (entry.text) {
-        html += '<p class="news-text">' + parseMcText(entry.text, "f") + "</p>";
-      }
-      html += "</article>";
-    });
-    html += "</div>";
-    container.innerHTML = html;
+
+      container.innerHTML = html;
+      container.querySelectorAll("[data-news-page]").forEach(function (button) {
+        button.addEventListener("click", function () {
+          showPage(Number(button.dataset.newsPage));
+          const heading = document.getElementById("news-heading");
+          if (heading) heading.scrollIntoView({ block: "start" });
+        });
+      });
+    }
+
+    showPage(0);
   }
 
   function initNews() {
