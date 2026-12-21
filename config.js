@@ -43,7 +43,8 @@ window.OBSIDIAN_CONFIG = {
     // Ha egy masik nyilvanos GitHub repobol akarod betolteni a news.json-t,
     // illeszd be a RAW linkjet ide, pl.:
     // githubJsonUrl: "https://raw.githubusercontent.com/felhasznalo/repo/main/news.json",
-    githubJsonUrl: "",
+    githubJsonUrl: "https://raw.githubusercontent.com/Nosferatu8/GAPI-MC173/main/news.json"
+    ,
 
     // Ez jelenik meg, ha githubJsonUrl ures, vagy ha helybol (file://) nyitod meg:
     fallback: [
