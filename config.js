@@ -14,6 +14,25 @@ window.OBSIDIAN_CONFIG = {
   siteTitle: "Obsidian Hub",
   logoImage: "assets/txt_header.png",
 
+  // Veletlenszeru splash szoveg minden oldalbetolteskor.
+  splashTexts: [
+    "Made by Notch",
+    "Long live Beta!",
+    "Party like it's 2011!",
+    "Powered by GAPI!",
+    "Still mining!",
+    "Back to the Golden Age!",
+    "100% Obsidian!",
+    "Punch more trees!",
+    "No hunger bar!",
+    "Herobrine was here!",
+    "Beta never dies!",
+    "Keep crafting!",
+    "Facebook creeps me out!",
+    "It's okay to be Steve!",
+    "#HPD"
+  ],
+
   // Bal oldali menu gombok (buttons.png hasznalataval)
   // Uj oldalhoz egyszeruen masolj le egy sort!
   nav: [

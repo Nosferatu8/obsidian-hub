@@ -39,11 +39,15 @@
     const pageId = document.body.getAttribute("data-page") || "home";
     const headerSlot = document.getElementById("site-header");
     if (headerSlot) {
+      const splashes = Array.isArray(cfg.splashTexts) ? cfg.splashTexts : [];
+      const splash = splashes.length ? splashes[Math.floor(Math.random() * splashes.length)] : "";
+      const splashHtml = splash ? '<span class="hero-splash">' + escapeHtml(splash) + "</span>" : "";
       headerSlot.innerHTML =
         '<header class="hero">' +
           '<div class="hero-snow" aria-hidden="true"></div>' +
           '<a class="hero-logo-link" href="index.html" aria-label="' + escapeHtml(cfg.siteTitle) + '">' +
             '<img class="hero-logo" src="' + escapeHtml(cfg.logoImage) + '" alt="' + escapeHtml(cfg.siteTitle) + '">' +
+            splashHtml +
           '</a>' +
         '</header>' +
         '<div class="layer-grass" aria-hidden="true"></div>' +

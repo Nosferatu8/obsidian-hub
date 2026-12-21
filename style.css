@@ -123,6 +123,33 @@ a {
   image-rendering: crisp-edges;
 }
 
+.hero-splash {
+  position: absolute;
+  left: 86%;
+  top: 83%;
+  z-index: 1;
+  white-space: nowrap;
+  font-size: clamp(14px, 3.2vw, 28px);
+  line-height: 1;
+  color: #FFFF00;
+  text-shadow: 2px 2px 0 #3F3F00;
+  transform: translate(-50%, -50%) rotate(-20deg);
+  transform-origin: center;
+  animation: splash-pulse 0.7s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes splash-pulse {
+  from { transform: translate(-50%, -50%) rotate(-20deg) scale(0.94); }
+  to   { transform: translate(-50%, -50%) rotate(-20deg) scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-splash {
+    animation: none;
+  }
+}
+
 .layer-grass {
   width: 100%;
   height: var(--tile-size);
