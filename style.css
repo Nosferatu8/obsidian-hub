@@ -1,7 +1,3 @@
-/* ============================================================
-   OBSIDIAN HUB - STILUSLAP (csak Minecraft Regular betutipus)
-   ============================================================ */
-
 @font-face {
   font-family: "Minecraft";
   src: url("assets/Minecraft-Regular.woff2") format("woff2"),
@@ -12,18 +8,14 @@
 }
 
 :root {
-  /* Blokkméret (64px = 4x-es pixelméret, dirt/stone/cobblestone pont egyezik) */
   --tile-size: 64px;
   --snow-tile-size: 128px;
   --header-height: 230px;
 
-  /* Dobozok színei (a Downloads mintakép alapján) */
   --box-bg: #404040;
   --box-border: 4px solid #000000;
-  --box-header-img: url("assets/cobblestone_1.png"); /* cserélhető pl. cobblestone_0.png-re */
+  --box-header-img: url("assets/cobblestone_1.png");
 
-  /* Híradós csík háttere (a sötét háttéren élesen látszik a zöld és piros szöveg;
-     sötét piros sávhoz pl. #3f1515 vagy #7a1212) */
   --ticker-bg: #141414;
   --ticker-top-line: #6b6b6b;
   --ticker-bottom-line: #000000;
@@ -60,7 +52,6 @@ body {
   font-smooth: never;
 }
 
-/* Soha ne fake-eljen félkövéret a böngésző a Regular fontra */
 h1, h2, h3, h4, strong, b, button, th {
   font-family: "Minecraft", monospace;
   font-weight: 400;
@@ -72,10 +63,6 @@ a {
   text-decoration: none;
 }
 
-/* ============================================================
-   MINECRAFT FORMÁZÓKÓDOK (§0 - §f)
-   Pontos Java Edition előtér + árnyék (háttér) színek
-   ============================================================ */
 .mc-0 { color: #000000; text-shadow: 2px 2px 0 #000000; }
 .mc-1 { color: #0000AA; text-shadow: 2px 2px 0 #00002A; }
 .mc-2 { color: #00AA00; text-shadow: 2px 2px 0 #002A00; }
@@ -93,9 +80,6 @@ a {
 .mc-e { color: #FFFF55; text-shadow: 2px 2px 0 #3F3F15; }
 .mc-f { color: #FFFFFF; text-shadow: 2px 2px 0 #3F3F3F; }
 
-/* ============================================================
-   FELSŐ ZÓNA: ESŐ HÓ (snow.gif) + KÖZÉPEN A LOGO
-   ============================================================ */
 .hero {
   position: relative;
   width: 100%;
@@ -139,9 +123,6 @@ a {
   image-rendering: crisp-edges;
 }
 
-/* ============================================================
-   TALAJ SOROK: GRASS_BLOCK_SNOW + 1 SOR DIRT
-   ============================================================ */
 .layer-grass {
   width: 100%;
   height: var(--tile-size);
@@ -164,9 +145,6 @@ a {
   image-rendering: crisp-edges;
 }
 
-/* ============================================================
-   MOZGÓ HÍRADÓS CSÍK
-   ============================================================ */
 .ticker-wrap {
   width: 100%;
   overflow: hidden;
@@ -221,9 +199,6 @@ a {
   to   { transform: translateX(-100%); }
 }
 
-/* ============================================================
-   FŐ ELRENDEZÉS: BAL MENU + JOBB NEWS / DOWNLOADS
-   ============================================================ */
 .page-content {
   max-width: 1120px;
   margin: 28px auto 48px;
@@ -243,8 +218,6 @@ a {
   min-width: 0;
 }
 
-/* Minecraft doboz: cobblestone_1 fejléc, alatta #404040 szürke,
-   kívül fekete keret, belül nincs elválasztó vonal */
 .mc-box {
   background-color: var(--box-bg);
   border: var(--box-border);
@@ -274,7 +247,6 @@ a {
   letter-spacing: 0.5px;
 }
 
-/* Nagyobb pixelárnyék a 32px-es fejlécen */
 .mc-box-header .mc-e {
   text-shadow: 3px 3px 0 #3F3F15;
 }
@@ -284,7 +256,6 @@ a {
   background-color: var(--box-bg);
 }
 
-/* Bal oldali gombok (buttons.png sprite: felső fél alap, alsó fél hover/aktív) */
 .nav-list {
   display: flex;
   flex-direction: column;
@@ -292,15 +263,24 @@ a {
 }
 
 .mc-btn {
-  --btn-scale: 4; /* 2 = 400x80 (40px magas) | 3 = 60px | 4 = pontosan a 64-es blokkok pixelmerete (80px) */
-  position: relative;
-  z-index: 0;
+  --tex-scale: 4;
   display: flex;
   align-items: center;
   justify-content: center;
   width: 100%;
-  height: calc(20px * var(--btn-scale));
-  padding: 0 12px;
+  height: 48px;
+  padding: 0 12px calc(1px * var(--tex-scale));
+
+  border: calc(1px * var(--tex-scale)) solid #000000;
+  background-image: url("assets/buttons.png");
+  background-repeat: no-repeat;
+  background-size: calc(200px * var(--tex-scale)) calc(40px * var(--tex-scale));
+  background-position: calc(-2px * var(--tex-scale)) calc(-2px * var(--tex-scale));
+  box-shadow:
+    inset calc(1px * var(--tex-scale)) calc(1px * var(--tex-scale)) 0 #AAAAAA,
+    inset calc(-1px * var(--tex-scale)) calc(-2px * var(--tex-scale)) 0 #565656;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
 
   font-size: 19px;
   line-height: 1;
@@ -309,56 +289,18 @@ a {
   cursor: pointer;
 }
 
-.mc-btn::before,
-.mc-btn::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background-image: url("assets/buttons.png");
-  background-repeat: no-repeat;
-  background-size: calc(200px * var(--btn-scale)) calc(40px * var(--btn-scale));
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  z-index: -1;
-}
-
-.mc-btn::before {
-  left: 0;
-  width: calc(50% + 1px);
-  background-position: left 0;
-}
-
-.mc-btn::after {
-  right: 0;
-  width: 50%;
-  background-position: right 0;
-}
-
 .mc-btn:hover,
 .mc-btn:focus-visible,
 .mc-btn.active {
+  background-position: calc(-2px * var(--tex-scale)) calc(-22px * var(--tex-scale));
+  box-shadow:
+    inset calc(1px * var(--tex-scale)) calc(1px * var(--tex-scale)) 0 #BEC7FF,
+    inset calc(-1px * var(--tex-scale)) calc(-2px * var(--tex-scale)) 0 #5C669D;
   color: #FFFF55;
   text-shadow: 2px 2px 0 #3F3F15;
   outline: none;
 }
 
-.mc-btn:hover::before,
-.mc-btn:focus-visible::before,
-.mc-btn.active::before {
-  background-position: left calc(-20px * var(--btn-scale));
-}
-
-.mc-btn:hover::after,
-.mc-btn:focus-visible::after,
-.mc-btn.active::after {
-  background-position: right calc(-20px * var(--btn-scale));
-}
-
-
-/* ============================================================
-   NEWS LISTA (index.html)
-   ============================================================ */
 .news-list {
   display: flex;
   flex-direction: column;
@@ -394,9 +336,6 @@ a {
   margin: 0;
 }
 
-/* ============================================================
-   DOWNLOADS LISTA (downloads.html - kép (1).png alapján)
-   ============================================================ */
 .dl-list {
   list-style: none;
   margin: 0;
@@ -435,9 +374,6 @@ a {
   font-size: 15px;
 }
 
-/* ============================================================
-   MOBIL / KISEBB KIJELZŐ
-   ============================================================ */
 @media (max-width: 780px) {
   :root {
     --header-height: 170px;
