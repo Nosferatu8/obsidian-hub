@@ -1,0 +1,439 @@
+/* ============================================================
+   OBSIDIAN HUB - STILUSLAP (csak Minecraft Regular betutipus)
+   ============================================================ */
+
+@font-face {
+  font-family: "Minecraft";
+  src: url("assets/Minecraft-Regular.woff2") format("woff2"),
+       url("assets/Minecraft-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Blokkméret (64px = 4x-es pixelméret, dirt/stone/cobblestone pont egyezik) */
+  --tile-size: 64px;
+  --snow-tile-size: 128px;
+  --header-height: 230px;
+
+  /* Dobozok színei (a Downloads mintakép alapján) */
+  --box-bg: #404040;
+  --box-border: 4px solid #000000;
+  --box-header-img: url("assets/cobblestone_1.png"); /* cserélhető pl. cobblestone_0.png-re */
+
+  /* Híradós csík háttere (a sötét háttéren élesen látszik a zöld és piros szöveg;
+     sötét piros sávhoz pl. #3f1515 vagy #7a1212) */
+  --ticker-bg: #141414;
+  --ticker-top-line: #6b6b6b;
+  --ticker-bottom-line: #000000;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background-color: #2b2b2b;
+  background-image: url("assets/stone.png");
+  background-repeat: repeat;
+  background-size: var(--tile-size) var(--tile-size);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  font-family: "Minecraft", monospace;
+  font-weight: 400;
+  font-style: normal;
+  font-size: 18px;
+  line-height: 1.5;
+  color: #ffffff;
+  -webkit-font-smoothing: none;
+  font-smooth: never;
+}
+
+/* Soha ne fake-eljen félkövéret a böngésző a Regular fontra */
+h1, h2, h3, h4, strong, b, button, th {
+  font-family: "Minecraft", monospace;
+  font-weight: 400;
+  font-style: normal;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ============================================================
+   MINECRAFT FORMÁZÓKÓDOK (§0 - §f)
+   Pontos Java Edition előtér + árnyék (háttér) színek
+   ============================================================ */
+.mc-0 { color: #000000; text-shadow: 2px 2px 0 #000000; }
+.mc-1 { color: #0000AA; text-shadow: 2px 2px 0 #00002A; }
+.mc-2 { color: #00AA00; text-shadow: 2px 2px 0 #002A00; }
+.mc-3 { color: #00AAAA; text-shadow: 2px 2px 0 #002A2A; }
+.mc-4 { color: #AA0000; text-shadow: 2px 2px 0 #2A0000; }
+.mc-5 { color: #AA00AA; text-shadow: 2px 2px 0 #2A002A; }
+.mc-6 { color: #FFAA00; text-shadow: 2px 2px 0 #3F2A00; }
+.mc-7 { color: #AAAAAA; text-shadow: 2px 2px 0 #2A2A2A; }
+.mc-8 { color: #555555; text-shadow: 2px 2px 0 #151515; }
+.mc-9 { color: #5555FF; text-shadow: 2px 2px 0 #15153F; }
+.mc-a { color: #55FF55; text-shadow: 2px 2px 0 #153F15; }
+.mc-b { color: #55FFFF; text-shadow: 2px 2px 0 #153F3F; }
+.mc-c { color: #FF5555; text-shadow: 2px 2px 0 #3F1515; }
+.mc-d { color: #FF55FF; text-shadow: 2px 2px 0 #3F153F; }
+.mc-e { color: #FFFF55; text-shadow: 2px 2px 0 #3F3F15; }
+.mc-f { color: #FFFFFF; text-shadow: 2px 2px 0 #3F3F3F; }
+
+/* ============================================================
+   FELSŐ ZÓNA: ESŐ HÓ (snow.gif) + KÖZÉPEN A LOGO
+   ============================================================ */
+.hero {
+  position: relative;
+  width: 100%;
+  height: var(--header-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+}
+
+.hero-snow {
+  position: absolute;
+  inset: 0;
+  background-image: url("assets/snow.gif");
+  background-repeat: repeat;
+  background-position: bottom center;
+  background-size: var(--snow-tile-size) var(--snow-tile-size);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-logo-link {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+}
+
+.hero-logo {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(92vw, 760px);
+  max-height: calc(var(--header-height) - 44px);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ============================================================
+   TALAJ SOROK: GRASS_BLOCK_SNOW + 1 SOR DIRT
+   ============================================================ */
+.layer-grass {
+  width: 100%;
+  height: var(--tile-size);
+  background-image: url("assets/grass_block_snow.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: var(--tile-size) var(--tile-size);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.layer-dirt {
+  width: 100%;
+  height: var(--tile-size);
+  background-image: url("assets/dirt.png");
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: var(--tile-size) var(--tile-size);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* ============================================================
+   MOZGÓ HÍRADÓS CSÍK
+   ============================================================ */
+.ticker-wrap {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  background-color: var(--ticker-bg);
+  border-top: 5px solid var(--ticker-top-line);
+  border-bottom: 4px solid var(--ticker-bottom-line);
+  padding: 10px 0;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.ticker-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 100%;
+  justify-content: space-around;
+  font-size: 20px;
+  line-height: 1.25;
+  padding: 0 28px;
+  gap: 28px;
+  will-change: transform;
+  animation-duration: var(--ticker-speed, 22s);
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.ticker-wrap.dir-ltr .ticker-track {
+  animation-name: ticker-ltr;
+}
+
+.ticker-wrap.dir-rtl .ticker-track {
+  animation-name: ticker-rtl;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.ticker-item {
+  display: inline-block;
+}
+
+@keyframes ticker-ltr {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(0%); }
+}
+
+@keyframes ticker-rtl {
+  from { transform: translateX(0%); }
+  to   { transform: translateX(-100%); }
+}
+
+/* ============================================================
+   FŐ ELRENDEZÉS: BAL MENU + JOBB NEWS / DOWNLOADS
+   ============================================================ */
+.page-content {
+  max-width: 1120px;
+  margin: 28px auto 48px;
+  padding: 0 20px;
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.sidebar {
+  width: 272px;
+  flex-shrink: 0;
+}
+
+.main-col {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Minecraft doboz: cobblestone_1 fejléc, alatta #404040 szürke,
+   kívül fekete keret, belül nincs elválasztó vonal */
+.mc-box {
+  background-color: var(--box-bg);
+  border: var(--box-border);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+}
+
+.mc-box-header {
+  min-height: 64px;
+  padding: 8px 16px;
+  background-image: var(--box-header-img);
+  background-repeat: repeat-x;
+  background-position: top left;
+  background-size: var(--tile-size) var(--tile-size);
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mc-box-header h1,
+.mc-box-header h2 {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+}
+
+/* Nagyobb pixelárnyék a 32px-es fejlécen */
+.mc-box-header .mc-e {
+  text-shadow: 3px 3px 0 #3F3F15;
+}
+
+.mc-box-body {
+  padding: 20px 24px 24px;
+  background-color: var(--box-bg);
+}
+
+/* Bal oldali gombok (buttons.png sprite: felső fél alap, alsó fél hover/aktív) */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  background-image: url("assets/buttons.png");
+  background-repeat: no-repeat;
+  background-position: 0 0;
+  background-size: 100% 200%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+
+  font-size: 19px;
+  line-height: 1;
+  color: #FFFFFF;
+  text-shadow: 2px 2px 0 #3F3F3F;
+  cursor: pointer;
+}
+
+.mc-btn:hover,
+.mc-btn:focus-visible,
+.mc-btn.active {
+  background-position: 0 100%;
+  color: #FFFF55;
+  text-shadow: 2px 2px 0 #3F3F15;
+  outline: none;
+}
+
+/* ============================================================
+   NEWS LISTA (index.html)
+   ============================================================ */
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.news-entry {
+  padding: 14px 16px;
+  background-color: #363636;
+  border: 2px solid #222222;
+}
+
+.news-meta {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.news-title {
+  font-size: 22px;
+  margin: 0 0 8px;
+  line-height: 1.25;
+}
+
+.news-text {
+  font-size: 17px;
+  margin: 0;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.news-status {
+  font-size: 17px;
+  margin: 0;
+}
+
+/* ============================================================
+   DOWNLOADS LISTA (downloads.html - kép (1).png alapján)
+   ============================================================ */
+.dl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dl-item {
+  font-size: 24px;
+  line-height: 1.3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.dl-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  color: #5555FF;
+  text-shadow: 2px 2px 0 #15153F;
+  transition: color 0.1s linear;
+}
+
+.dl-link:hover,
+.dl-link:focus-visible {
+  color: #8A8AFF;
+  text-decoration: underline;
+  outline: none;
+}
+
+.dl-note {
+  font-size: 15px;
+}
+
+/* ============================================================
+   MOBIL / KISEBB KIJELZŐ
+   ============================================================ */
+@media (max-width: 780px) {
+  :root {
+    --header-height: 170px;
+  }
+
+  .page-content {
+    flex-direction: column;
+    align-items: stretch;
+    margin-top: 20px;
+    padding: 0 12px;
+    gap: 16px;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+
+  .mc-box-header h1,
+  .mc-box-header h2 {
+    font-size: 26px;
+  }
+
+  .mc-box-body {
+    padding: 16px;
+  }
+
+  .dl-item {
+    font-size: 20px;
+  }
+
+  .ticker-track {
+    font-size: 17px;
+  }
+}
