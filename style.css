@@ -292,7 +292,7 @@ a {
 }
 
 .mc-btn {
-  --btn-scale: 2; /* 2 = 400x80 (40px magas) | 3 = 60px | 4 = pontosan a 64-es blokkok pixelmerete (80px) */
+  --btn-scale: 4; /* 2 = 400x80 (40px magas) | 3 = 60px | 4 = pontosan a 64-es blokkok pixelmerete (80px) */
   position: relative;
   z-index: 0;
   display: flex;
