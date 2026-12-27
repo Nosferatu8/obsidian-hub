@@ -285,20 +285,22 @@
       return;
     }
 
-    const map = document.getElementById("server-map");
-    const frame = map.querySelector("iframe");
-    document.getElementById("map-link").href = server.mapUrl;
-    open.addEventListener("click", function () {
-      frame.src = server.mapUrl;
-      map.showModal();
-    });
-    map.addEventListener("close", () => frame.removeAttribute("src"));
+    const mapUrl = new URL(server.mapUrl);
+    open.href = mapUrl.href;
+    // HTTPS oldalon a böngésző blokkolja a HTTP iframe-et és a státuszlekérést.
+    if (location.protocol === "https:" && mapUrl.protocol === "http:") {
+      state.textContent = "Ismeretlen";
+      return;
+    }
+    const preview = document.getElementById("map-preview");
+    preview.src = mapUrl.href;
+    preview.hidden = false;
 
     async function refresh() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 7000);
       try {
-        const response = await fetch(new URL("api/status", server.mapUrl), {
+        const response = await fetch(new URL("api/status", mapUrl), {
           cache: "no-store", signal: controller.signal
         });
         if (!response.ok) throw new Error("Status unavailable");

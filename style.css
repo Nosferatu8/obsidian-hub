@@ -234,10 +234,6 @@ a {
   display: grid;
   align-items: start;
   gap: 24px;
-  grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-}
-
-body[data-page="home"] .page-content {
   grid-template-columns: var(--sidebar-width) minmax(0, 1fr) var(--sidebar-width);
 }
 
@@ -537,8 +533,19 @@ body[data-page="home"] .main-col {
 }
 
 @media (max-width: 1050px) {
-  body[data-page="home"] .page-content {
-    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+  .page-content {
+    grid-template-columns: minmax(0, 1fr) var(--sidebar-width);
+  }
+  .sidebar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .server-card {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .main-col {
+    grid-column: 1 / -1;
   }
   .downloads-grid {
     grid-template-columns: 1fr;
@@ -551,13 +558,17 @@ body[data-page="home"] .main-col {
     --ui-font-size: 17px;
   }
 
-  .page-content,
-  body[data-page="home"] .page-content {
+  .page-content {
     grid-template-columns: 1fr;
     align-items: stretch;
     margin-top: 20px;
     padding: 0 12px;
     gap: 16px;
+  }
+
+  .server-card {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .sidebar {
@@ -576,7 +587,7 @@ body[data-page="home"] .main-col {
 }
 
 .server-card {
-  margin-top: 24px;
+  min-width: 0;
   font-size: var(--ui-font-size);
 }
 
@@ -584,11 +595,11 @@ body[data-page="home"] .main-col {
   font-size: 24px;
 }
 
-.sidebar .server-card .mc-box-body {
+.server-card .mc-box-body {
   padding: 14px 12px;
 }
 
-.server-ip, .server-status, .map-toolbar {
+.server-ip, .server-status {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -606,7 +617,7 @@ body[data-page="home"] .main-col {
   text-align: center;
 }
 
-#copy-address, .map-toolbar button {
+#copy-address {
   display: grid;
   place-items: center;
   flex: none;
@@ -620,7 +631,7 @@ body[data-page="home"] .main-col {
   box-shadow: inset 2px 2px #aaa, inset -2px -2px #333;
 }
 
-#copy-address:hover, .map-toolbar button:hover {
+#copy-address:hover, #copy-address:focus-visible {
   color: #ffff55;
   background: #5555aa;
 }
@@ -647,24 +658,12 @@ body[data-page="home"] .main-col {
 
 #show-map[hidden] { display: none; }
 
-#server-map {
-  margin: auto;
-  padding: 0;
-  width: 94vw;
-  height: 86vh;
-  color: white;
-}
-
-#server-map[open] {
-  display: flex;
-  flex-direction: column;
-}
-
-#server-map::backdrop { background: rgba(0,0,0,.75); }
-.map-toolbar { padding: 6px 12px; }
-#server-map iframe {
+#map-preview {
   width: 100%;
-  min-height: 0;
-  flex: 1;
-  border: 0;
+  height: 240px;
+  margin-top: 12px;
+  border: 2px solid #111;
+  background: #222;
 }
+
+#map-preview:not([hidden]) { display: block; }

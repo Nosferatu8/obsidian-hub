@@ -35,8 +35,8 @@ window.OBSIDIAN_CONFIG = {
 
   server: {
     address: "144.76.92.78:25608",
-    // A G-MAP nyilvános HTTPS címe, záró / jellel.
-    mapUrl: ""
+    // HTTPS címmel az előnézet és az élő státusz is elérhető a GitHub Pages oldalon.
+    mapUrl: "http://144.76.92.78:25627/"
   },
 
   // Bal oldali menu gombok (buttons.png hasznalataval)
