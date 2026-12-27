@@ -36,7 +36,8 @@ window.OBSIDIAN_CONFIG = {
   server: {
     address: "144.76.92.78:25608",
     // HTTPS címmel az előnézet és az élő státusz is elérhető a GitHub Pages oldalon.
-    mapUrl: "http://144.76.92.78:25627/"
+    mapUrl: "http://144.76.92.78:25627/",
+    statusUrl: "https://raw.githubusercontent.com/Nosferatu8/obsidian-hub/server-status/server-status.json"
   },
 
   // Bal oldali menu gombok (buttons.png hasznalataval)

@@ -267,11 +267,11 @@
       clearTimeout(reset);
       try {
         await navigator.clipboard.writeText(address.value);
-        result.textContent = "IP másolva!";
+        result.textContent = "IP copied!";
       } catch {
         address.focus();
         address.select();
-        result.textContent = "Másolás: Ctrl+C";
+        result.textContent = "Press Ctrl+C to copy";
       }
       reset = setTimeout(() => { result.textContent = ""; }, 3000);
     });
@@ -281,42 +281,47 @@
     const open = document.getElementById("show-map");
     if (!server.mapUrl) {
       open.hidden = true;
-      state.textContent = "Ismeretlen";
+      state.textContent = "Unknown";
       return;
     }
 
     const mapUrl = new URL(server.mapUrl);
     open.href = mapUrl.href;
-    // HTTPS oldalon a böngésző blokkolja a HTTP iframe-et és a státuszlekérést.
-    if (location.protocol === "https:" && mapUrl.protocol === "http:") {
-      state.textContent = "Ismeretlen";
-      return;
+    const useSnapshot = location.protocol === "https:" && mapUrl.protocol === "http:";
+    const statusUrl = useSnapshot ? server.statusUrl : new URL("api/status", mapUrl);
+    if (!useSnapshot) {
+      const preview = document.getElementById("map-preview");
+      preview.src = mapUrl.href;
+      preview.hidden = false;
     }
-    const preview = document.getElementById("map-preview");
-    preview.src = mapUrl.href;
-    preview.hidden = false;
 
     async function refresh() {
       const controller = new AbortController();
       const timeout = setTimeout(() => controller.abort(), 7000);
       try {
-        const response = await fetch(new URL("api/status", mapUrl), {
+        const response = await fetch(statusUrl, {
           cache: "no-store", signal: controller.signal
         });
         if (!response.ok) throw new Error("Status unavailable");
-        const { online, players } = await response.json();
+        const { online, players, updated } = await response.json();
+        if (useSnapshot) {
+          const age = Date.now() / 1000 - updated;
+          if (!Number.isFinite(age) || age < -120 || age > 1200) throw new Error("Stale status");
+          count.title = "Last checked: " + new Date(updated * 1000).toLocaleString();
+        }
         if (typeof online !== "boolean") throw new Error("Invalid status");
         state.className = online ? "mc-a" : "mc-c";
         state.textContent = online ? "Online" : "Offline";
         count.textContent = online && Number.isInteger(players?.online) && Number.isInteger(players.max)
           ? players.online + " / " + players.max : "— / —";
       } catch {
+        count.removeAttribute("title");
         state.className = "mc-7";
-        state.textContent = "Ismeretlen";
+        state.textContent = "Unknown";
         count.textContent = "— / —";
       } finally {
         clearTimeout(timeout);
-        setTimeout(refresh, 30000);
+        setTimeout(refresh, useSnapshot ? 90000 : 30000);
       }
     }
     refresh();
