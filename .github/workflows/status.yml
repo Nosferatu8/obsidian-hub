@@ -1,0 +1,61 @@
+name: G-MAP status
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/status.yml"]
+
+permissions:
+  contents: write
+
+concurrency: gmap-status
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Publish player counts on the server-status branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import subprocess
+          import time
+          from http.client import HTTPConnection
+
+          # Only publish the aggregate counts, even when player-list is enabled.
+          conn = HTTPConnection("144.76.92.78", 25627, timeout=10)
+          try:
+              conn.request("GET", "/api/status")
+              response = conn.getresponse()
+              if response.status != 200:
+                  raise ValueError(f"G-MAP returned HTTP {response.status}")
+              data = json.loads(response.read(65536))
+          finally:
+              conn.close()
+
+          online = data["online"]
+          current, limit = data["players"]["online"], data["players"]["max"]
+          if type(online) is not bool or any(type(n) is not int or n < 0 for n in (current, limit)):
+              raise ValueError("Invalid G-MAP status")
+          status = {"online": online, "players": {"online": current, "max": limit}, "updated": int(time.time())}
+          print(status)
+
+          def api(path, *args):
+              return subprocess.check_output(["gh", "api", "repos/" + os.environ["GITHUB_REPOSITORY"] + path, *args], text=True).strip()
+
+          branch = "server-status"
+          if not api("/branches?per_page=100", "--jq", '.[] | select(.name=="server-status") | .name'):
+              api("/git/refs", "-f", "ref=refs/heads/" + branch, "-f", "sha=" + os.environ["GITHUB_SHA"])
+          path = "/contents/server-status.json"
+          previous = api("/git/trees/" + branch, "--jq", '.tree[] | select(.path=="server-status.json") | .sha')
+          payload = base64.b64encode(json.dumps(status).encode()).decode()
+          api(path, "-X", "PUT", "-f", "branch=" + branch, "-f", "message=Refresh server status",
+              "-f", "content=" + payload, *(["-f", "sha=" + previous] if previous else []))
+          PY
