@@ -33,6 +33,12 @@ window.OBSIDIAN_CONFIG = {
     "#HPD"
   ],
 
+  server: {
+    address: "144.76.92.78:25608",
+    // A G-MAP nyilvános HTTPS címe, záró / jellel.
+    mapUrl: ""
+  },
+
   // Bal oldali menu gombok (buttons.png hasznalataval)
   // Uj oldalhoz egyszeruen masolj le egy sort!
   nav: [

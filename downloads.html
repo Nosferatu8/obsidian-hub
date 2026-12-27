@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Downloads - Obsidian Hub</title>
-  <link rel="stylesheet" href="style.css?v=7">
+  <link rel="stylesheet" href="style.css?v=8">
 </head>
 <body data-page="downloads">
   <div id="site-header"></div>
@@ -15,6 +15,32 @@
       <div class="mc-box">
         <div class="mc-box-body" id="site-nav"></div>
       </div>
+      <section class="mc-box server-card" id="server-card" hidden>
+        <div class="mc-box-header"><h2 class="mc-e">GAPI Server</h2></div>
+        <div class="mc-box-body">
+          <div class="server-ip">
+            <input id="server-address" aria-label="Server IP" readonly spellcheck="false">
+            <button type="button" id="copy-address" aria-label="IP másolása" title="IP másolása">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M7 16H3V3H16V7M8 8H21V21H8Z"/>
+              </svg>
+            </button>
+          </div>
+          <div id="copy-result" role="status"></div>
+          <div class="server-status" role="status">
+            <span id="server-state" class="mc-7">Checking…</span>
+            <span id="server-count">— / —</span>
+          </div>
+          <button type="button" class="mc-btn" id="show-map">Live Map</button>
+        </div>
+      </section>
+      <dialog id="server-map" class="mc-box">
+        <div class="map-toolbar">
+          <a id="map-link" class="mc-e" target="_blank" rel="noopener noreferrer">G-MAP ↗</a>
+          <form method="dialog"><button aria-label="Bezárás">×</button></form>
+        </div>
+        <iframe title="G-MAP" allowfullscreen></iframe>
+      </dialog>
     </aside>
 
     <section class="main-col downloads-grid" aria-label="Downloads">
@@ -33,7 +59,7 @@
     </section>
   </main>
 
-  <script src="config.js?v=4"></script>
-  <script src="app.js?v=4"></script>
+  <script src="config.js?v=5"></script>
+  <script src="app.js?v=5"></script>
 </body>
 </html>

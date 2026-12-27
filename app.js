@@ -252,7 +252,76 @@
     renderDownloadGroup(cfg.downloads.mods, "mods");
   }
 
+  function initServer() {
+    const card = document.getElementById("server-card");
+    const server = cfg.server;
+    if (!card || !server || !server.address) return;
+
+    card.hidden = false;
+    const address = document.getElementById("server-address");
+    const result = document.getElementById("copy-result");
+    address.value = server.address;
+    let reset;
+    address.addEventListener("click", () => address.select());
+    document.getElementById("copy-address").addEventListener("click", async function () {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(address.value);
+        result.textContent = "IP másolva!";
+      } catch {
+        address.focus();
+        address.select();
+        result.textContent = "Másolás: Ctrl+C";
+      }
+      reset = setTimeout(() => { result.textContent = ""; }, 3000);
+    });
+
+    const state = document.getElementById("server-state");
+    const count = document.getElementById("server-count");
+    const open = document.getElementById("show-map");
+    if (!server.mapUrl) {
+      open.hidden = true;
+      state.textContent = "Ismeretlen";
+      return;
+    }
+
+    const map = document.getElementById("server-map");
+    const frame = map.querySelector("iframe");
+    document.getElementById("map-link").href = server.mapUrl;
+    open.addEventListener("click", function () {
+      frame.src = server.mapUrl;
+      map.showModal();
+    });
+    map.addEventListener("close", () => frame.removeAttribute("src"));
+
+    async function refresh() {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 7000);
+      try {
+        const response = await fetch(new URL("api/status", server.mapUrl), {
+          cache: "no-store", signal: controller.signal
+        });
+        if (!response.ok) throw new Error("Status unavailable");
+        const { online, players } = await response.json();
+        if (typeof online !== "boolean") throw new Error("Invalid status");
+        state.className = online ? "mc-a" : "mc-c";
+        state.textContent = online ? "Online" : "Offline";
+        count.textContent = online && Number.isInteger(players?.online) && Number.isInteger(players.max)
+          ? players.online + " / " + players.max : "— / —";
+      } catch {
+        state.className = "mc-7";
+        state.textContent = "Ismeretlen";
+        count.textContent = "— / —";
+      } finally {
+        clearTimeout(timeout);
+        setTimeout(refresh, 30000);
+      }
+    }
+    refresh();
+  }
+
   renderChrome();
+  initServer();
 
   const pageId = document.body.getAttribute("data-page");
   if (pageId === "home") {
