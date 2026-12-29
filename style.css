@@ -540,7 +540,7 @@ body[data-page="home"] .main-col {
     grid-column: 1;
     grid-row: 1;
   }
-  .server-card {
+  .server-sidebar {
     grid-column: 2;
     grid-row: 1;
   }
@@ -566,7 +566,7 @@ body[data-page="home"] .main-col {
     gap: 16px;
   }
 
-  .server-card {
+  .server-sidebar {
     grid-column: 1;
     grid-row: 2;
   }
@@ -586,16 +586,18 @@ body[data-page="home"] .main-col {
 
 }
 
-.server-card {
+.server-sidebar {
+  display: grid;
+  gap: 24px;
   min-width: 0;
   font-size: var(--ui-font-size);
 }
 
-.server-card .mc-box-header h2 {
+.server-sidebar .mc-box-header h2 {
   font-size: 24px;
 }
 
-.server-card .mc-box-body {
+.server-sidebar .mc-box-body {
   padding: 14px 12px;
 }
 
@@ -650,7 +652,6 @@ body[data-page="home"] .main-col {
   font-size: 17px;
 }
 
-.server-discord,
 #show-map {
   margin-top: 12px;
   font-family: inherit;
