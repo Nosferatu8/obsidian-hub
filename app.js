@@ -233,7 +233,7 @@
     items.forEach(function (item) {
       const href = item.url || "#";
       const isExternal = /^https?:\/\//i.test(href);
-      const attrs = isExternal ? ' target="_blank" rel="noopener noreferrer"' : "";
+      const attrs = isExternal && !item.download ? ' target="_blank" rel="noopener noreferrer"' : "";
       html += '<li class="dl-item">';
       html += '<a class="dl-link" href="' + escapeHtml(href) + '"' + attrs + '>';
       html += '<span class="dl-icon" aria-hidden="true"></span><span>' + escapeHtml(item.name) + '</span>';

@@ -88,7 +88,7 @@ window.OBSIDIAN_CONFIG = {
       heading: "§eProjects",
       announcement: "GAPI is officially out!",
       items: [
-        { name: "GAPI 1.0", url: "https://github.com/Nosferatu8/GAPI-MC173" }
+        { name: "GAPI 1.0", url: "https://github.com/Nosferatu8/GAPI-MC173/releases/download/gapi-1.0/GAPI.Launcher.exe", download: true }
       ]
     },
     mods: {
